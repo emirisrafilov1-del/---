@@ -3,60 +3,114 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import {
   AnimatePresence,
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
 } from 'motion/react';
-import { APP_LINKS, NAV_LINKS } from '../data/content';
+import { APP_LINKS, BRAND_INFO, NAV_LINKS } from '../data/content';
+
+export type AppId = 'hisn' | 'znatok' | 'isnad';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
+  activeApp: AppId;
   onToggleTheme: () => void;
+  onSelectApp: (appId: AppId) => void;
 }
 
-export function Header({ theme, onToggleTheme }: HeaderProps) {
+export function Header({
+  theme,
+  activeApp,
+  onToggleTheme,
+  onSelectApp,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 28,
     restDelta: 0.001,
   });
 
-  const handleLinkClick = () => {
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setScrolled(latest > 18);
+  });
+
+  const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
+    if (href === '#hisn') {
+      onSelectApp('hisn');
+    } else if (href === '#znatok') {
+      onSelectApp('znatok');
+    } else if (href === '#isnad') {
+      onSelectApp('isnad');
+    }
   };
 
   return (
-    <header className="theme-surface sticky top-0 z-40 border-b border-[#7C5426]/12 dark:border-[#C89456]/15 bg-[#F7F3EB]/88 dark:bg-[#161412]/88 backdrop-blur-md">
-      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+    <header
+      className={`theme-surface sticky top-0 z-40 overflow-x-clip border-b transition-all duration-300 ${
+        scrolled
+          ? 'border-[#3B3022]/18 dark:border-[#C6B698]/20 bg-[#DDD2BE]/78 dark:bg-[#050504]/80 backdrop-blur-xl shadow-[0_10px_30px_-14px_rgba(32,25,17,0.16)] dark:shadow-[0_12px_34px_-14px_rgba(0,0,0,0.75)]'
+          : 'border-[#3B3022]/10 dark:border-[#C6B698]/10 bg-[#DDD2BE]/60 dark:bg-[#050504]/60 backdrop-blur-md'
+      }`}
+    >
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-4 lg:gap-5">
         {/* Zone 1: Brand wordmark */}
         <a
           href="#"
-          className="font-display text-xl sm:text-[23px] font-semibold tracking-tight text-[#1F1914] dark:text-[#F3EDE2] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5426] dark:focus-visible:ring-[#C89456] rounded-md"
+          className="font-display text-xl sm:text-[22px] font-semibold tracking-tight text-[#090807] dark:text-[#D5C6AA] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D0C0B] dark:focus-visible:ring-[#C6B698] rounded-md"
         >
-          Хисн аль-Муслим
+          {BRAND_INFO.name}
         </a>
 
         {/* Zone 2: Navigation links */}
         <nav
           aria-label="Основная навигация"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#5A4F44] dark:text-[#BDB2A4]"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-medium text-[#473E33] dark:text-[#B4A999]"
         >
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#7C5426] dark:hover:text-[#E2B780] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[#7C5426] dark:after:bg-[#D4A36A] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5426] rounded-sm"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const targetHref =
+              item.href === '#hisn' ||
+              item.href === '#znatok' ||
+              item.href === '#isnad'
+                ? '#apps'
+                : item.href;
+
+            const isActiveAppLink =
+              (item.href === '#hisn' && activeApp === 'hisn') ||
+              (item.href === '#znatok' && activeApp === 'znatok') ||
+              (item.href === '#isnad' && activeApp === 'isnad');
+
+            return (
+              <a
+                key={item.href}
+                href={targetHref}
+                onClick={() => handleNavClick(item.href)}
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D0C0B] rounded-sm ${
+                  isActiveAppLink
+                    ? 'text-[#090807] dark:text-[#EDE4D3] font-semibold'
+                    : 'hover:text-[#090807] dark:hover:text-[#E5D8BF]'
+                }`}
+              >
+                <span>{item.label}</span>
+                {isActiveAppLink ? (
+                  <motion.span
+                    layoutId="header-active-underline"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#090807] dark:bg-[#C6B698]"
+                  />
+                ) : null}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Theme switcher + Primary CTA */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <motion.button
             type="button"
             whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
@@ -67,7 +121,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
                 : 'Включить светлую тему'
             }
             title={theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}
-            className="theme-surface relative w-10 h-10 rounded-xl border border-[#7C5426]/18 dark:border-[#C89456]/22 bg-[#FCF9F2] dark:bg-[#211D19] text-[#7C5426] dark:text-[#D4A36A] hover:bg-[#EFE9DD] dark:hover:bg-[#2B2520] flex items-center justify-center transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5426] dark:focus-visible:ring-[#C89456]"
+            className="theme-surface relative w-10 h-10 rounded-xl border border-[#3B3022]/18 dark:border-[#C6B698]/22 bg-[#EFE7D8]/90 dark:bg-[#12110E]/90 text-[#090807] dark:text-[#C6B698] hover:bg-[#D4C6AD] dark:hover:bg-[#1D1B16] flex items-center justify-center transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D0C0B] dark:focus-visible:ring-[#C6B698]"
           >
             <AnimatePresence mode="wait" initial={false}>
               {theme === 'light' ? (
@@ -102,9 +156,9 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             href={APP_LINKS.webAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium text-[#FFFBF5] bg-[#7C5426] hover:bg-[#67441D] dark:bg-[#96652E] dark:hover:bg-[#A67237] transition-colors duration-200 whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(124,84,38,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5426] dark:focus-visible:ring-[#C89456]"
+            className="hidden sm:inline-flex items-center justify-center px-3.5 lg:px-4 py-2.5 rounded-xl text-[13px] lg:text-sm font-semibold text-[#F4ECE0] dark:text-[#080706] bg-[#0B0A09] hover:bg-[#1F1C18] dark:bg-[#C6B698] dark:hover:bg-[#D4C5AA] transition-colors duration-200 whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D0C0B] dark:focus-visible:ring-[#C6B698]"
           >
-            Открыть приложение
+            Хисн аль-Муслим
           </motion.a>
 
           <button
@@ -112,7 +166,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden w-10 h-10 rounded-xl border border-[#7C5426]/18 dark:border-[#C89456]/22 bg-[#FCF9F2] dark:bg-[#211D19] text-[#1F1914] dark:text-[#F3EDE2] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5426]"
+            className="lg:hidden w-10 h-10 rounded-xl border border-[#3B3022]/18 dark:border-[#C6B698]/22 bg-[#EFE7D8]/90 dark:bg-[#12110E]/90 text-[#090807] dark:text-[#EDE4D3] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D0C0B]"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" />
@@ -123,16 +177,18 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         </div>
       </div>
 
-      {/* Subtle scroll progress bar */}
-      {!prefersReducedMotion && (
-        <motion.div
-          aria-hidden="true"
-          style={{ scaleX }}
-          className="h-[2px] w-full origin-left bg-gradient-to-r from-[#7C5426]/60 via-[#A9753B] to-[#7C5426] dark:from-[#96652E]/60 dark:via-[#D4A36A] dark:to-[#C89456]"
-        />
-      )}
+      {/* Scroll progress indicator hairline */}
+      <div className="relative h-[2px] w-full bg-[#3B3022]/8 dark:bg-[#C6B698]/8">
+        {!prefersReducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX }}
+            className="h-full w-full origin-left bg-gradient-to-r from-[#5D4830] via-[#0B0A09] to-[#7A6142] dark:from-[#8C7554] dark:via-[#C7B392] dark:to-[#EFE3CB] shadow-[0_0_8px_rgba(122,97,66,0.45)] dark:shadow-[0_0_10px_rgba(199,179,146,0.5)]"
+          />
+        )}
+      </div>
 
-      {/* Compact mobile navigation drawer */}
+      {/* Compact mobile & tablet navigation drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -140,29 +196,38 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden border-t border-[#7C5426]/12 dark:border-[#C89456]/15 bg-[#FCF9F2] dark:bg-[#1D1A17] px-4 py-4 space-y-2"
+            className="lg:hidden border-t border-[#3B3022]/12 dark:border-[#C8B594]/14 bg-[#F6EFE2]/96 dark:bg-[#161411]/96 backdrop-blur-xl px-4 py-4 space-y-2"
           >
             <nav aria-label="Мобильная навигация" className="flex flex-col gap-1">
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={handleLinkClick}
-                  className="px-3 py-2.5 rounded-xl text-sm font-medium text-[#1F1914] dark:text-[#F3EDE2] hover:bg-[#EFE9DD] dark:hover:bg-[#2A241E] transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {NAV_LINKS.map((item) => {
+                const targetHref =
+                  item.href === '#hisn' ||
+                  item.href === '#znatok' ||
+                  item.href === '#isnad'
+                    ? '#apps'
+                    : item.href;
+
+                return (
+                  <a
+                    key={item.href}
+                    href={targetHref}
+                    onClick={() => handleNavClick(item.href)}
+                    className="px-3 py-2.5 rounded-xl text-sm font-medium text-[#191613] dark:text-[#F2ECE1] hover:bg-[#E3D7C1] dark:hover:bg-[#24201B] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </nav>
-            <div className="pt-2 border-t border-[#7C5426]/10 dark:border-[#C89456]/15">
+            <div className="sm:hidden pt-2 border-t border-[#3B3022]/10 dark:border-[#C8B594]/14">
               <a
                 href={APP_LINKS.webAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleLinkClick}
-                className="w-full inline-flex items-center justify-center px-4 py-3 rounded-xl text-sm font-medium text-[#FFFBF5] bg-[#7C5426] hover:bg-[#67441D] dark:bg-[#96652E] dark:hover:bg-[#A67237] transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full inline-flex items-center justify-center px-4 py-3 rounded-xl text-sm font-medium text-[#F7F1E5] dark:text-[#141210] bg-[#1D1915] hover:bg-[#302A23] dark:bg-[#C7B392] dark:hover:bg-[#D5C4A6] transition-colors"
               >
-                Открыть приложение
+                Открыть Хисн аль-Муслим
               </a>
             </div>
           </motion.div>

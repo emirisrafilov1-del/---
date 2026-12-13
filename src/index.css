@@ -3,41 +3,73 @@
 
 @layer base {
   :root {
-    --font-serif: "Cormorant Garamond", Georgia, serif;
-    --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+    --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-arabic: "Amiri", Georgia, serif;
   }
 
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    transition: background-color 450ms cubic-bezier(0.16, 1, 0.3, 1), color 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #DDD2BE;
+    color: #0D0C0B;
+  }
+
+  html.dark {
+    background-color: #050504;
+    color: #EDE4D3;
   }
 
   body {
-    min-height: 100vh;
     overflow-x: hidden;
-    transition: background-color 450ms cubic-bezier(0.16, 1, 0.3, 1), color 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #DDD2BE;
+    color: #0D0C0B;
   }
 
-  .font-display {
-    font-family: var(--font-serif);
+  html.dark body {
+    background-color: #050504;
+    color: #EDE4D3;
   }
 
-  .tabular-nums {
-    font-variant-numeric: tabular-nums;
+  /* Fine parchment fiber grain across the site canvas */
+  .parchment-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.48'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* Lightly weathered khaki parchment foxing spots, speckles & subtle scuff marks */
+  .parchment-scuffs {
+    background-image:
+      radial-gradient(circle at 8% 14%, rgba(78, 62, 42, 0.14) 0, rgba(78, 62, 42, 0) 2.5px),
+      radial-gradient(circle at 23% 42%, rgba(68, 54, 36, 0.10) 0, rgba(68, 54, 36, 0) 1.5px),
+      radial-gradient(circle at 67% 19%, rgba(84, 68, 46, 0.12) 0, rgba(84, 68, 46, 0) 3px),
+      radial-gradient(circle at 84% 37%, rgba(78, 62, 42, 0.11) 0, rgba(78, 62, 42, 0) 2px),
+      radial-gradient(circle at 46% 68%, rgba(72, 58, 38, 0.13) 0, rgba(72, 58, 38, 0) 2.5px),
+      radial-gradient(circle at 91% 78%, rgba(80, 64, 42, 0.12) 0, rgba(80, 64, 42, 0) 3.5px),
+      radial-gradient(circle at 17% 86%, rgba(72, 58, 38, 0.10) 0, rgba(72, 58, 38, 0) 2px),
+      radial-gradient(circle at 58% 92%, rgba(92, 74, 48, 0.08) 0, rgba(92, 74, 48, 0) 18px),
+      radial-gradient(circle at 14% 28%, rgba(98, 80, 52, 0.07) 0, rgba(98, 80, 52, 0) 26px),
+      radial-gradient(circle at 82% 62%, rgba(92, 74, 48, 0.06) 0, rgba(92, 74, 48, 0) 22px);
+    background-size: 360px 360px;
+  }
+
+  /* Smooth color transitions during light/dark theme switching */
+  .theme-surface {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 380ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
-/* Smooth theme transition across surfaces and borders */
-.theme-surface {
-  transition:
-    background-color 450ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 450ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 450ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1);
+.font-display {
+  font-family: var(--font-display);
 }
 
-/* Subtle scrollbar for mobile carousel */
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Hide scrollbars cleanly for horizontal mobile screenshot carousel */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -47,10 +79,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html,
-  body,
+  html {
+    scroll-behavior: auto;
+  }
   .theme-surface {
-    transition: none !important;
-    scroll-behavior: auto !important;
+    transition-duration: 0ms;
   }
 }

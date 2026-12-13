@@ -5,6 +5,8 @@ import {
   Download,
   ExternalLink,
   Globe,
+  Monitor,
+  MoreVertical,
   PlusSquare,
   Send,
   Share,
@@ -16,9 +18,11 @@ import {
   ANDROID_INSTALL_STEPS,
   APP_LINKS,
   IOS_INSTALL_STEPS,
+  WINDOWS_INSTALL_STEPS,
 } from '../data/content';
 import { InstallPlatform } from './InstallModal';
 import { Reveal } from './Reveal';
+import { Tilt3D } from './Tilt3D';
 
 type PlatformTab = InstallPlatform;
 
@@ -44,115 +48,127 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
   return (
     <section id="download" className="py-12 sm:py-20">
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6">
-        {/* Main Accent Banner styled after "Вечерние азкары" */}
+        {/* Main Accent Banner */}
         <Reveal>
-          <div className="theme-surface relative overflow-hidden rounded-[28px] sm:rounded-[32px] p-6 sm:p-10 lg:p-12 bg-gradient-to-br from-[#EFE0C8] via-[#E8D5B6] to-[#DFC7A0] dark:from-[#2B2219] dark:via-[#241D16] dark:to-[#1D1712] border border-[#7C5426]/28 dark:border-[#C89456]/28 shadow-[0_18px_48px_-16px_rgba(124,84,38,0.18)] dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.6)]">
-            <motion.div
-              aria-hidden="true"
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : { scale: [1, 1.1, 1], opacity: [0.5, 0.85, 0.5] }
-              }
-              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-              className="pointer-events-none absolute -right-16 -top-16 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(255,251,245,0.48)_0%,rgba(255,251,245,0)_70%)] dark:bg-[radial-gradient(circle,rgba(200,148,86,0.16)_0%,rgba(200,148,86,0)_70%)]"
-            />
+          <Tilt3D
+            maxTilt={3.5}
+            scaleOnHover={1.008}
+            glareRounded="rounded-[28px] sm:rounded-[32px]"
+          >
+            <div className="theme-surface relative overflow-hidden rounded-[28px] sm:rounded-[32px] p-6 sm:p-10 lg:p-12 bg-gradient-to-br from-[#F5EEDE] via-[#EAE0C8] to-[#DFCFAF] dark:from-[#221E19] dark:via-[#1B1814] dark:to-[#14120F] border border-[#3B3022]/22 dark:border-[#C8B594]/24 shadow-[0_18px_48px_-16px_rgba(32,25,17,0.18)] dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)]">
+              <motion.div
+                aria-hidden="true"
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { scale: [1, 1.1, 1], opacity: [0.45, 0.8, 0.45] }
+                }
+                transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                className="pointer-events-none absolute -right-16 -top-16 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(255,250,240,0.5)_0%,rgba(255,250,240,0)_70%)] dark:bg-[radial-gradient(circle,rgba(199,179,146,0.14)_0%,rgba(199,179,146,0)_70%)]"
+              />
 
-            <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="flex flex-col sm:flex-row sm:items-start gap-5 max-w-2xl">
-                <motion.div
-                  whileHover={prefersReducedMotion ? undefined : { rotate: -6, scale: 1.05 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-                  className="w-14 h-14 rounded-2xl bg-[#7C5426] dark:bg-[#96652E] text-[#FFFBF5] flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(124,84,38,0.28)]"
-                >
-                  <Smartphone className="w-6 h-6" />
-                </motion.div>
-
-                <div className="space-y-2.5">
-                  <h2
-                    className="font-display text-3xl sm:text-[38px] font-semibold text-[#1F1914] dark:text-[#F3EDE2] leading-[1.12]"
-                    style={{ textWrap: 'balance' }}
+              <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div className="flex flex-col sm:flex-row sm:items-start gap-5 max-w-2xl">
+                  <motion.div
+                    whileHover={
+                      prefersReducedMotion ? undefined : { rotate: -6, scale: 1.05 }
+                    }
+                    transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+                    className="w-14 h-14 rounded-2xl bg-[#1D1915] dark:bg-[#C7B392] text-[#F7F1E5] dark:text-[#141210] flex items-center justify-center shrink-0 shadow-[0_8px_20px_rgba(29,25,21,0.22)]"
                   >
-                    Начните чтение прямо сейчас
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#4D4238] dark:text-[#C5B9AB] leading-relaxed">
-                    Откройте веб-приложение на iPhone, iPad или компьютере по
-                    ссылке ниже, либо скачайте приложение по инструкции для
-                    вашего устройства.
-                  </p>
+                    <Smartphone className="w-6 h-6" />
+                  </motion.div>
+
+                  <div className="space-y-2.5">
+                    <p className="text-xs font-medium text-[#7A6142] dark:text-[#CBB694]">
+                      Установка · Хисн аль-Муслим
+                    </p>
+                    <h2
+                      className="font-display text-3xl sm:text-[38px] font-semibold text-[#191613] dark:text-[#F2ECE1] leading-[1.12]"
+                      style={{ textWrap: 'balance' }}
+                    >
+                      Скачайте «Хисн аль-Муслим» сейчас
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#4E4337] dark:text-[#B4A999] leading-relaxed">
+                      Откройте веб-приложение на iPhone, iPad, Android или
+                      Windows по ссылке ниже и установите его на главный экран
+                      по пошаговой инструкции.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Action buttons */}
+                <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+                  <motion.a
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+                    href={APP_LINKS.webAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm sm:text-[15px] font-medium text-[#F7F1E5] dark:text-[#141210] bg-[#1D1915] hover:bg-[#302A23] dark:bg-[#C7B392] dark:hover:bg-[#D5C4A6] transition-colors duration-200 shadow-[0_6px_18px_rgba(29,25,21,0.22)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1915] dark:focus-visible:ring-[#C7B392]"
+                  >
+                    <Globe className="w-4 h-4" />
+                    <span>Открыть веб-приложение</span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                  </motion.a>
+
+                  <motion.button
+                    type="button"
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+                    onClick={() => onOpenInstallModal(activePlatform)}
+                    className="theme-surface inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm sm:text-[15px] font-medium text-[#191613] dark:text-[#F2ECE1] bg-[#F7F1E5]/92 hover:bg-[#F7F1E5] dark:bg-[#24201B]/90 dark:hover:bg-[#2E2922] border border-[#3B3022]/18 dark:border-[#C8B594]/22 transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1915] dark:focus-visible:ring-[#C7B392]"
+                  >
+                    <Download className="w-4 h-4 text-[#7A6142] dark:text-[#CBB694]" />
+                    <span>Скачать приложение</span>
+                  </motion.button>
                 </div>
               </div>
-
-              {/* Action buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 shrink-0">
-                <motion.a
-                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-                  href={APP_LINKS.webAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm sm:text-[15px] font-medium text-[#FFFBF5] bg-[#7C5426] hover:bg-[#67441D] dark:bg-[#96652E] dark:hover:bg-[#A67237] transition-colors duration-200 shadow-[0_6px_18px_rgba(124,84,38,0.26)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5426] dark:focus-visible:ring-[#C89456]"
-                >
-                  <Globe className="w-4 h-4" />
-                  <span>Открыть веб-приложение</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                </motion.a>
-
-                <motion.button
-                  type="button"
-                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-                  onClick={() => onOpenInstallModal()}
-                  className="theme-surface inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm sm:text-[15px] font-medium text-[#1F1914] dark:text-[#F3EDE2] bg-[#FCF9F2]/90 hover:bg-[#FCF9F2] dark:bg-[#1B1713]/90 dark:hover:bg-[#161412] border border-[#7C5426]/20 dark:border-[#C89456]/25 transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5426] dark:focus-visible:ring-[#C89456]"
-                >
-                  <Download className="w-4 h-4 text-[#7C5426] dark:text-[#D4A36A]" />
-                  <span>Скачать приложение</span>
-                </motion.button>
-              </div>
             </div>
-          </div>
+          </Tilt3D>
         </Reveal>
 
-        {/* Interactive Platform Installation Guide (iPhone/iPad & Android) */}
+        {/* Interactive Platform Installation Guide (iPhone/iPad, Android, Windows) */}
         <Reveal delay={0.08}>
-          <div className="theme-surface rounded-[28px] p-5 sm:p-8 lg:p-10 bg-[#FCF9F2] dark:bg-[#211D19] border border-[#7C5426]/14 dark:border-[#C89456]/18 shadow-[0_10px_30px_-14px_rgba(74,50,22,0.1)] dark:shadow-[0_14px_34px_-14px_rgba(0,0,0,0.48)]">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-[#7C5426]/12 dark:border-[#C89456]/14">
+          <div className="theme-surface rounded-[28px] p-5 sm:p-8 lg:p-10 bg-[#F6EFE2]/92 dark:bg-[#191714]/95 border border-[#3B3022]/15 dark:border-[#C8B594]/18 shadow-[0_10px_30px_-14px_rgba(32,25,17,0.12)] dark:shadow-[0_14px_34px_-14px_rgba(0,0,0,0.55)]">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-[#3B3022]/12 dark:border-[#C8B594]/14">
               <div className="space-y-1">
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1F1914] dark:text-[#F3EDE2]">
-                  Инструкция по установке
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#191613] dark:text-[#F2ECE1]">
+                  Инструкция по установке «Хисн аль-Муслим»
                 </h3>
-                <p className="text-sm text-[#665B50] dark:text-[#A89D90]">
+                <p className="text-sm text-[#554A3D] dark:text-[#A89D90]">
                   Выберите вашу платформу для быстрой установки на главный экран
                 </p>
               </div>
 
-              {/* Fixed mobile segmented platform switch: w-full grid-cols-2 on mobile, inline-flex on sm+ */}
+              {/* 3-tab platform switch: fluid grid-cols-3 on mobile, inline-flex on lg+ */}
               <div
                 role="tablist"
                 aria-label="Выбор платформы"
-                className="theme-surface w-full md:w-auto grid grid-cols-2 md:inline-flex gap-1 p-1.5 rounded-2xl bg-[#EFE9DD] dark:bg-[#161412] border border-[#7C5426]/12 dark:border-[#C89456]/15"
+                className="theme-surface w-full lg:w-auto grid grid-cols-3 lg:inline-flex gap-1 p-1.5 rounded-2xl bg-[#E7DAC2] dark:bg-[#12100E] border border-[#3B3022]/12 dark:border-[#C8B594]/16"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activePlatform === 'ios'}
                   onClick={() => setActivePlatform('ios')}
-                  className={`relative px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer flex items-center justify-center min-w-0 ${
+                  className={`relative px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-medium transition-colors duration-200 cursor-pointer flex items-center justify-center min-w-0 ${
                     activePlatform === 'ios'
-                      ? 'text-[#FFFBF5]'
-                      : 'text-[#5C5146] dark:text-[#B4A99B] hover:text-[#1F1914] dark:hover:text-[#F3EDE2]'
+                      ? 'text-[#F7F1E5] dark:text-[#141210]'
+                      : 'text-[#52473A] dark:text-[#B4A999] hover:text-[#191613] dark:hover:text-[#F2ECE1]'
                   }`}
                 >
                   {activePlatform === 'ios' && (
                     <motion.span
                       layoutId="platform-tab-bg"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-[#7C5426] dark:bg-[#96652E] shadow-sm"
+                      className="absolute inset-0 rounded-xl bg-[#1D1915] dark:bg-[#C7B392] shadow-sm"
                     />
                   )}
                   <span className="relative z-10 inline-flex items-center justify-center gap-1.5 truncate">
                     <TabletSmartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                    <span className="truncate">iPhone и iPad</span>
+                    <span className="sm:hidden truncate">iOS / iPad</span>
+                    <span className="hidden sm:inline truncate">iPhone и iPad</span>
                   </span>
                 </button>
 
@@ -161,17 +177,17 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                   role="tab"
                   aria-selected={activePlatform === 'android'}
                   onClick={() => setActivePlatform('android')}
-                  className={`relative px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer flex items-center justify-center min-w-0 ${
+                  className={`relative px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-medium transition-colors duration-200 cursor-pointer flex items-center justify-center min-w-0 ${
                     activePlatform === 'android'
-                      ? 'text-[#FFFBF5]'
-                      : 'text-[#5C5146] dark:text-[#B4A99B] hover:text-[#1F1914] dark:hover:text-[#F3EDE2]'
+                      ? 'text-[#F7F1E5] dark:text-[#141210]'
+                      : 'text-[#52473A] dark:text-[#B4A999] hover:text-[#191613] dark:hover:text-[#F2ECE1]'
                   }`}
                 >
                   {activePlatform === 'android' && (
                     <motion.span
                       layoutId="platform-tab-bg"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-[#7C5426] dark:bg-[#96652E] shadow-sm"
+                      className="absolute inset-0 rounded-xl bg-[#1D1915] dark:bg-[#C7B392] shadow-sm"
                     />
                   )}
                   <span className="relative z-10 inline-flex items-center justify-center gap-1.5 truncate">
@@ -179,12 +195,36 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                     <span className="truncate">Android</span>
                   </span>
                 </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activePlatform === 'windows'}
+                  onClick={() => setActivePlatform('windows')}
+                  className={`relative px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-medium transition-colors duration-200 cursor-pointer flex items-center justify-center min-w-0 ${
+                    activePlatform === 'windows'
+                      ? 'text-[#F7F1E5] dark:text-[#141210]'
+                      : 'text-[#52473A] dark:text-[#B4A999] hover:text-[#191613] dark:hover:text-[#F2ECE1]'
+                  }`}
+                >
+                  {activePlatform === 'windows' && (
+                    <motion.span
+                      layoutId="platform-tab-bg"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-[#1D1915] dark:bg-[#C7B392] shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center justify-center gap-1.5 truncate">
+                    <Monitor className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                    <span className="truncate">Windows</span>
+                  </span>
+                </button>
               </div>
             </div>
 
             <div className="pt-6 sm:pt-8">
               <AnimatePresence mode="wait">
-                {activePlatform === 'ios' ? (
+                {activePlatform === 'ios' && (
                   <motion.div
                     key="ios-panel"
                     initial={prefersReducedMotion ? undefined : { opacity: 0, y: 10 }}
@@ -196,24 +236,24 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                     {/* Left: Direct link & copy bar */}
                     <div className="lg:col-span-5 space-y-4">
                       <div className="space-y-1.5">
-                        <p className="text-xs font-medium text-[#7C5426] dark:text-[#D4A36A]">
+                        <p className="text-xs font-medium text-[#7A6142] dark:text-[#CBB694]">
                           Ссылка для установки через Safari
                         </p>
-                        <h4 className="font-display text-2xl font-semibold text-[#1F1914] dark:text-[#F3EDE2]">
+                        <h4 className="font-display text-2xl font-semibold text-[#191613] dark:text-[#F2ECE1]">
                           Для iPhone и iPad
                         </h4>
-                        <p className="text-sm text-[#5C5146] dark:text-[#B4A99B] leading-relaxed">
+                        <p className="text-sm text-[#52473A] dark:text-[#B4A999] leading-relaxed">
                           Приложение устанавливается напрямую из Safari и
                           открывается с рабочего стола как отдельное приложение.
                         </p>
                       </div>
 
-                      <div className="theme-surface p-3 rounded-2xl bg-[#F7F3EB] dark:bg-[#191613] border border-[#7C5426]/14 dark:border-[#C89456]/18 flex items-center justify-between gap-2">
+                      <div className="theme-surface p-3 rounded-2xl bg-[#ECE3D2]/80 dark:bg-[#12100E] border border-[#3B3022]/14 dark:border-[#C8B594]/18 flex items-center justify-between gap-2">
                         <a
                           href={APP_LINKS.webAppUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs sm:text-sm font-medium text-[#7C5426] dark:text-[#E2B780] hover:underline truncate"
+                          className="text-xs sm:text-sm font-medium text-[#7A6142] dark:text-[#D5C3A5] hover:underline truncate"
                         >
                           {APP_LINKS.webAppUrl}
                         </a>
@@ -223,7 +263,7 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                           whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
                           onClick={handleCopyLink}
                           aria-label="Скопировать ссылку для установки"
-                          className="theme-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#FCF9F2] dark:bg-[#26211C] text-[#1F1914] dark:text-[#F3EDE2] border border-[#7C5426]/16 dark:border-[#C89456]/22 hover:bg-[#EFE9DD] dark:hover:bg-[#302922] transition-colors shrink-0 cursor-pointer"
+                          className="theme-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#F6EFE2] dark:bg-[#24201B] text-[#191613] dark:text-[#F2ECE1] border border-[#3B3022]/16 dark:border-[#C8B594]/22 hover:bg-[#E7DAC2] dark:hover:bg-[#2F2A23] transition-colors shrink-0 cursor-pointer"
                         >
                           <AnimatePresence mode="wait" initial={false}>
                             {copied ? (
@@ -232,7 +272,7 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.8 }}
-                                className="inline-flex items-center gap-1.5 text-[#5D7A3C] dark:text-[#9CCB6B]"
+                                className="inline-flex items-center gap-1.5 text-[#3F5926] dark:text-[#A8D17B]"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Скопировано</span>
@@ -245,7 +285,7 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                                 exit={{ opacity: 0, scale: 0.8 }}
                                 className="inline-flex items-center gap-1.5"
                               >
-                                <Copy className="w-3.5 h-3.5 text-[#7C5426] dark:text-[#D4A36A]" />
+                                <Copy className="w-3.5 h-3.5 text-[#7A6142] dark:text-[#CBB694]" />
                                 <span>Копировать</span>
                               </motion.span>
                             )}
@@ -257,7 +297,7 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                         href={APP_LINKS.webAppUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#FFFBF5] bg-[#7C5426] hover:bg-[#67441D] dark:bg-[#96652E] dark:hover:bg-[#A67237] transition-colors shadow-sm"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#F7F1E5] dark:text-[#141210] bg-[#1D1915] hover:bg-[#302A23] dark:bg-[#C7B392] dark:hover:bg-[#D5C4A6] transition-colors shadow-sm"
                       >
                         <Globe className="w-4 h-4" />
                         <span>Открыть в Safari</span>
@@ -282,32 +322,42 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                               delay: idx * 0.06,
                               ease: [0.16, 1, 0.3, 1],
                             }}
-                            className="theme-surface flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#F7F3EB]/75 dark:bg-[#191613]/90 border border-[#7C5426]/10 dark:border-[#C89456]/12"
+                            className="list-none"
                           >
-                            <span className="w-8 h-8 rounded-xl bg-[#EFE9DD] dark:bg-[#2B241D] border border-[#7C5426]/15 dark:border-[#C89456]/20 text-xs font-semibold text-[#7C5426] dark:text-[#D4A36A] flex items-center justify-center shrink-0 tabular-nums">
-                              {idx + 1}
-                            </span>
-                            <span className="text-sm sm:text-[15px] text-[#1F1914] dark:text-[#F3EDE2] leading-snug flex-1">
-                              {stepText}
-                            </span>
-                            {idx === 1 && (
-                              <Share
-                                aria-hidden="true"
-                                className="w-4 h-4 text-[#7C5426] dark:text-[#D4A36A] shrink-0 hidden sm:block"
-                              />
-                            )}
-                            {idx === 3 && (
-                              <PlusSquare
-                                aria-hidden="true"
-                                className="w-4 h-4 text-[#7C5426] dark:text-[#D4A36A] shrink-0 hidden sm:block"
-                              />
-                            )}
+                            <Tilt3D
+                              maxTilt={4.5}
+                              scaleOnHover={1.012}
+                              glareRounded="rounded-2xl"
+                            >
+                              <div className="theme-surface flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#ECE3D2]/75 dark:bg-[#12100E]/90 border border-[#3B3022]/10 dark:border-[#C8B594]/14">
+                                <span className="w-8 h-8 rounded-xl bg-[#DFD2BA] dark:bg-[#27221C] border border-[#3B3022]/15 dark:border-[#C8B594]/20 text-xs font-semibold text-[#191613] dark:text-[#D5C3A5] flex items-center justify-center shrink-0 tabular-nums">
+                                  {idx + 1}
+                                </span>
+                                <span className="text-sm sm:text-[15px] text-[#191613] dark:text-[#F2ECE1] leading-snug flex-1">
+                                  {stepText}
+                                </span>
+                                {idx === 1 && (
+                                  <Share
+                                    aria-hidden="true"
+                                    className="w-4 h-4 text-[#7A6142] dark:text-[#CBB694] shrink-0 hidden sm:block"
+                                  />
+                                )}
+                                {idx === 3 && (
+                                  <PlusSquare
+                                    aria-hidden="true"
+                                    className="w-4 h-4 text-[#7A6142] dark:text-[#CBB694] shrink-0 hidden sm:block"
+                                  />
+                                )}
+                              </div>
+                            </Tilt3D>
                           </motion.li>
                         ))}
                       </ol>
                     </div>
                   </motion.div>
-                ) : (
+                )}
+
+                {activePlatform === 'android' && (
                   <motion.div
                     key="android-panel"
                     initial={prefersReducedMotion ? undefined : { opacity: 0, y: 10 }}
@@ -318,13 +368,13 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                   >
                     <div className="lg:col-span-5 space-y-4">
                       <div className="space-y-1.5">
-                        <p className="text-xs font-medium text-[#7C5426] dark:text-[#D4A36A]">
+                        <p className="text-xs font-medium text-[#7A6142] dark:text-[#CBB694]">
                           Установка APK-файла
                         </p>
-                        <h4 className="font-display text-2xl font-semibold text-[#1F1914] dark:text-[#F3EDE2]">
+                        <h4 className="font-display text-2xl font-semibold text-[#191613] dark:text-[#F2ECE1]">
                           Для Android
                         </h4>
-                        <p className="text-sm text-[#5C5146] dark:text-[#B4A99B] leading-relaxed">
+                        <p className="text-sm text-[#52473A] dark:text-[#B4A999] leading-relaxed">
                           Вся информация по установке и актуальный APK-файл
                           опубликованы в нашем официальном Telegram-канале.
                         </p>
@@ -337,20 +387,20 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                           href={APP_LINKS.apkUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-medium text-[#FFFBF5] bg-[#7C5426] hover:bg-[#67441D] dark:bg-[#96652E] dark:hover:bg-[#A67237] transition-colors shadow-sm whitespace-nowrap"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-xs sm:text-sm font-medium text-[#F7F1E5] dark:text-[#141210] bg-[#1D1915] hover:bg-[#302A23] dark:bg-[#C7B392] dark:hover:bg-[#D5C4A6] transition-colors shadow-sm min-w-0 max-w-full"
                         >
-                          <Send className="w-4 h-4" />
-                          <span>Telegram-канал (t.me/hisnmuslim_news)</span>
-                          <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                          <Send className="w-4 h-4 shrink-0" />
+                          <span className="truncate">Канал t.me/ibn_ismail_tech</span>
+                          <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
                         </motion.a>
 
                         <a
                           href={APP_LINKS.webAppUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="theme-surface inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-[#1F1914] dark:text-[#F3EDE2] bg-[#F7F3EB] dark:bg-[#191613] border border-[#7C5426]/16 dark:border-[#C89456]/22 hover:bg-[#EFE9DD] dark:hover:bg-[#2B2520] transition-colors whitespace-nowrap"
+                          className="theme-surface inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-[#191613] dark:text-[#F2ECE1] bg-[#ECE3D2]/80 dark:bg-[#12100E] border border-[#3B3022]/16 dark:border-[#C8B594]/22 hover:bg-[#DFD2BA] dark:hover:bg-[#27221C] transition-colors whitespace-nowrap"
                         >
-                          <Globe className="w-4 h-4 text-[#7C5426] dark:text-[#D4A36A]" />
+                          <Globe className="w-4 h-4 text-[#7A6142] dark:text-[#CBB694]" />
                           <span>Открыть веб-версию</span>
                         </a>
                       </div>
@@ -372,14 +422,155 @@ export function DownloadSection({ onOpenInstallModal }: DownloadSectionProps) {
                               delay: idx * 0.06,
                               ease: [0.16, 1, 0.3, 1],
                             }}
-                            className="theme-surface flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#F7F3EB]/75 dark:bg-[#191613]/90 border border-[#7C5426]/10 dark:border-[#C89456]/12"
+                            className="list-none"
                           >
-                            <span className="w-8 h-8 rounded-xl bg-[#EFE9DD] dark:bg-[#2B241D] border border-[#7C5426]/15 dark:border-[#C89456]/20 text-xs font-semibold text-[#7C5426] dark:text-[#D4A36A] flex items-center justify-center shrink-0 tabular-nums">
-                              {idx + 1}
-                            </span>
-                            <span className="text-sm sm:text-[15px] text-[#1F1914] dark:text-[#F3EDE2] leading-snug flex-1">
-                              {stepText}
-                            </span>
+                            <Tilt3D
+                              maxTilt={4.5}
+                              scaleOnHover={1.012}
+                              glareRounded="rounded-2xl"
+                            >
+                              <div className="theme-surface flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#ECE3D2]/75 dark:bg-[#12100E]/90 border border-[#3B3022]/10 dark:border-[#C8B594]/14">
+                                <span className="w-8 h-8 rounded-xl bg-[#DFD2BA] dark:bg-[#27221C] border border-[#3B3022]/15 dark:border-[#C8B594]/20 text-xs font-semibold text-[#191613] dark:text-[#D5C3A5] flex items-center justify-center shrink-0 tabular-nums">
+                                  {idx + 1}
+                                </span>
+                                <span className="text-sm sm:text-[15px] text-[#191613] dark:text-[#F2ECE1] leading-snug flex-1">
+                                  {stepText}
+                                </span>
+                              </div>
+                            </Tilt3D>
+                          </motion.li>
+                        ))}
+                      </ol>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activePlatform === 'windows' && (
+                  <motion.div
+                    key="windows-panel"
+                    initial={prefersReducedMotion ? undefined : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+                  >
+                    <div className="lg:col-span-5 space-y-4">
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-medium text-[#7A6142] dark:text-[#CBB694]">
+                          Установка через Google Chrome
+                        </p>
+                        <h4 className="font-display text-2xl font-semibold text-[#191613] dark:text-[#F2ECE1]">
+                          Для Windows (ПК и ноутбук)
+                        </h4>
+                        <p className="text-sm text-[#52473A] dark:text-[#B4A999] leading-relaxed">
+                          Откройте приложение обязательно в браузере Google
+                          Chrome, чтобы установить его как отдельную программу с
+                          ярлыком на рабочем столе.
+                        </p>
+                      </div>
+
+                      <div className="theme-surface p-3 rounded-2xl bg-[#ECE3D2]/80 dark:bg-[#12100E] border border-[#3B3022]/14 dark:border-[#C8B594]/18 flex items-center justify-between gap-2">
+                        <a
+                          href={APP_LINKS.webAppUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs sm:text-sm font-medium text-[#7A6142] dark:text-[#D5C3A5] hover:underline truncate"
+                        >
+                          {APP_LINKS.webAppUrl}
+                        </a>
+
+                        <motion.button
+                          type="button"
+                          whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+                          onClick={handleCopyLink}
+                          aria-label="Скопировать ссылку для Google Chrome"
+                          className="theme-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#F6EFE2] dark:bg-[#24201B] text-[#191613] dark:text-[#F2ECE1] border border-[#3B3022]/16 dark:border-[#C8B594]/22 hover:bg-[#E7DAC2] dark:hover:bg-[#2F2A23] transition-colors shrink-0 cursor-pointer"
+                        >
+                          <AnimatePresence mode="wait" initial={false}>
+                            {copied ? (
+                              <motion.span
+                                key="copied-win"
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.8 }}
+                                className="inline-flex items-center gap-1.5 text-[#3F5926] dark:text-[#A8D17B]"
+                              >
+                                <Check className="w-3.5 h-3.5" />
+                                <span>Скопировано</span>
+                              </motion.span>
+                            ) : (
+                              <motion.span
+                                key="copy-win"
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.8 }}
+                                className="inline-flex items-center gap-1.5"
+                              >
+                                <Copy className="w-3.5 h-3.5 text-[#7A6142] dark:text-[#CBB694]" />
+                                <span>Копировать</span>
+                              </motion.span>
+                            )}
+                          </AnimatePresence>
+                        </motion.button>
+                      </div>
+
+                      <a
+                        href={APP_LINKS.webAppUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#F7F1E5] dark:text-[#141210] bg-[#1D1915] hover:bg-[#302A23] dark:bg-[#C7B392] dark:hover:bg-[#D5C4A6] transition-colors shadow-sm"
+                      >
+                        <Globe className="w-4 h-4" />
+                        <span>Открыть в Google Chrome</span>
+                        <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                      </a>
+                    </div>
+
+                    {/* Right: 5-step Windows Chrome installation guide */}
+                    <div className="lg:col-span-7">
+                      <ol className="space-y-3">
+                        {WINDOWS_INSTALL_STEPS.map((stepText, idx) => (
+                          <motion.li
+                            key={stepText}
+                            initial={
+                              prefersReducedMotion
+                                ? undefined
+                                : { opacity: 0, x: 12 }
+                            }
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                              duration: 0.35,
+                              delay: idx * 0.06,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="list-none"
+                          >
+                            <Tilt3D
+                              maxTilt={4.5}
+                              scaleOnHover={1.012}
+                              glareRounded="rounded-2xl"
+                            >
+                              <div className="theme-surface flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#ECE3D2]/75 dark:bg-[#12100E]/90 border border-[#3B3022]/10 dark:border-[#C8B594]/14">
+                                <span className="w-8 h-8 rounded-xl bg-[#DFD2BA] dark:bg-[#27221C] border border-[#3B3022]/15 dark:border-[#C8B594]/20 text-xs font-semibold text-[#191613] dark:text-[#D5C3A5] flex items-center justify-center shrink-0 tabular-nums">
+                                  {idx + 1}
+                                </span>
+                                <span className="text-sm sm:text-[15px] text-[#191613] dark:text-[#F2ECE1] leading-snug flex-1">
+                                  {stepText}
+                                </span>
+                                {idx === 1 && (
+                                  <MoreVertical
+                                    aria-hidden="true"
+                                    className="w-4 h-4 text-[#7A6142] dark:text-[#CBB694] shrink-0 hidden sm:block"
+                                  />
+                                )}
+                                {idx === 3 && (
+                                  <Download
+                                    aria-hidden="true"
+                                    className="w-4 h-4 text-[#7A6142] dark:text-[#CBB694] shrink-0 hidden sm:block"
+                                  />
+                                )}
+                              </div>
+                            </Tilt3D>
                           </motion.li>
                         ))}
                       </ol>
